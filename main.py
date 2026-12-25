@@ -7,6 +7,8 @@ LINE = "I torched it because you haven't emptied my crumb tray since March, then
 
 
 def main() -> None:
+    if len(LINE) > 160:
+        raise ValueError(f"entry line is {len(LINE)} characters; limit is 160")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(LINE + "\n")
